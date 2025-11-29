@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Portfolio de Miguel Inglés</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root {
+      --bg-main: #0D1117;
+      --bg-secondary: #161B22;
+      --accent: #00AEEF;
+      --text-main: #E6E6E6;
+      --text-muted: #8B949E;
+      --border-soft: #30363D;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border-soft);
+      background: linear-gradient(135deg, #0D1117, #111827);
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.5rem;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a {
+      margin-left: 1rem;
+      opacity: 0.9;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      gap: 2rem;
+      align-items: center;
+      padding: 2rem 0 2.5rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 4vw, 3rem);
+      margin-bottom: 0.5rem;
+    }
+
+    .hero h2 {
+      font-size: 1.1rem;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      max-width: 90%;
+    }
+
+    .hero-buttons {
+      margin-top: 1.5rem;
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 0.55rem 1.1rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      border: 1px solid var(--accent);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #02131b;
+      font-weight: 600;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--accent);
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.8rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-side {
+      background: radial-gradient(circle at top, #1F2937, #020617);
+      border-radius: 16px;
+      padding: 1.2rem 1.4rem;
+      border: 1px solid var(--border-soft);
+    }
+
+    .hero-side h3 {
+      font-size: 1rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .hero-side ul {
+      list-style: none;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .hero-side li {
+      margin-bottom: 0.3rem;
+    }
+
+    section {
+      padding: 2.2rem 0;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .section-subtitle {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      max-width: 620px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 2rem;
+    }
+
+    .card {
+      background: var(--bg-secondary);
+      border-radius: 14px;
+      padding: 1.1rem 1.2rem;
+      border: 1px solid var(--border-soft);
+    }
+
+    .card h3 {
+      font-size: 1rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.6rem;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: #020617;
+      border: 1px solid var(--border-soft);
+      color: var(--text-muted);
+    }
+
+    .skills-columns {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .skills-columns h4 {
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+      color: var(--accent);
+    }
+
+    .skills-columns ul {
+      list-style: none;
+      color: var(--text-muted);
+    }
+
+    .skills-columns li {
+      margin-bottom: 0.25rem;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.3rem;
+    }
+
+    .project-card {
+      background: var(--bg-secondary);
+      border-radius: 14px;
+      padding: 1rem 1.1rem;
+      border: 1px solid var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .project-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .project-title-row span {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      padding: 0.15rem 0.5rem;
+    }
+
+    .project-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .project-links {
+      margin-top: 0.4rem;
+      font-size: 0.85rem;
+    }
+
+    .project-links a {
+      margin-right: 0.7rem;
+    }
+
+    .project-tags {
+      margin-top: 0.5rem;
+    }
+
+    .contact-list {
+      list-style: none;
+      font-size: 0.95rem;
+    }
+
+    .contact-list li {
+      margin-bottom: 0.4rem;
+      color: var(--text-muted);
+    }
+
+    footer {
+      padding: 1.5rem 0 2rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    @media (max-width: 800px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      .hero p {
+        max-width: 100%;
+      }
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .skills-columns {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.4rem;
+      }
+      .nav-links a {
+        margin-left: 0;
+        margin-right: 0.6rem;
+      }
+      .skills-columns {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <nav class="nav">
+      <div><strong>Miguel Inglés</strong></div>
+      <div class="nav-links">
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#habilidades">Habilidades</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+    </nav>
+
+    <div class="hero">
+      <div>
+        <div class="hero-tag">
+          <span>👨‍💻</span>
+          <span>Desarrollo de aplicaciones multiplataforma</span>
+        </div>
+        <h1>Desarrollador de software junior</h1>
+        <h2>Java · C# · Android · SQL · Docker</h2>
+        <p>
+          Soy desarrollador de software especializado en Java, C#, Android y bases de datos.
+          Me gusta crear aplicaciones bien estructuradas y funcionales: desde videojuegos RPG por turnos
+          hasta sistemas reales con arquitectura por capas, DAOs y despliegue con Docker.
+        </p>
+        <div class="hero-buttons">
+          <a class="btn btn-primary" href="https://github.com/MiguelIGP23" target="_blank" rel="noopener noreferrer">
+            <span>🌐</span><span>Ver mi GitHub</span>
+          </a>
+          <a class="btn btn-outline" href="#proyectos">
+            <span>📁</span><span>Proyectos destacados</span>
+          </a>
+        </div>
+      </div>
+
+      <aside class="hero-side">
+        <h3>Actualmente</h3>
+        <ul>
+          <li>📚 Estudiando 2º DAM</li>
+          <li>🧪 Desarrollando un RPG en Java con SQLite</li>
+          <li>📱 Practicando apps Android con Firebase</li>
+          <li>🐳 Trabajando con Docker, redes y virtualización</li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- SOBRE MÍ -->
+  <section id="sobre-mi">
+    <div class="container">
+      <h2 class="section-title">Sobre mí</h2>
+      <p class="section-subtitle">
+        Me interesa especialmente el desarrollo de aplicaciones con una base técnica sólida: diseño de bases de datos,
+        arquitectura limpia, buenas prácticas y despliegue en entornos reales (Docker, máquinas virtuales, servidores web y BD).
+        Disfruto resolviendo problemas, aprendiendo nuevas tecnologías y trabajando en proyectos que se parezcan a lo que
+        se hace en empresas de software de verdad.
+      </p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Formación</h3>
+          <p><strong>Grado Superior en Desarrollo de Aplicaciones Multiplataforma (DAM)</strong><br>
+          IES Miguel Herrero (2023–2025)</p>
+          <p style="margin-top:0.4rem; color:var(--text-muted);">
+            Java, C#, Android Studio, SQL (MySQL, MariaDB, SQLite, PostgreSQL),
+            Docker y Docker Compose, Git/GitHub, virtualización con VirtualBox, patrones DAO, JDBC.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Cursos y certificaciones</h3>
+          <ul style="list-style:none; color:var(--text-muted); font-size:0.9rem;">
+            <li>• CCNA (Cisco) – en progreso</li>
+            <li>• Prácticas de redes, SFTP, SSH y servidores Linux</li>
+            <li>• Uso avanzado de Git y GitHub para proyectos académicos</li>
+          </ul>
+          <div class="tag-list">
+            <span class="tag">CCNA</span>
+            <span class="tag">Linux</span>
+            <span class="tag">Git & GitHub</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HABILIDADES -->
+  <section id="habilidades">
+    <div class="container">
+      <h2 class="section-title">Habilidades</h2>
+      <p class="section-subtitle">
+        Estas son las principales tecnologías y competencias que utilizo en mis proyectos, tanto académicos
+        como personales.
+      </p>
+
+      <div class="skills-columns">
+        <div>
+          <h4>Lenguajes</h4>
+          <ul>
+            <li>Java</li>
+            <li>C#</li>
+            <li>Kotlin (básico)</li>
+            <li>Python (básico)</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Bases de datos</h4>
+          <ul>
+            <li>MySQL / MariaDB</li>
+            <li>SQLite</li>
+            <li>PostgreSQL</li>
+            <li>JDBC, patrones DAO</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Herramientas & otros</h4>
+          <ul>
+            <li>Docker & Docker Compose</li>
+            <li>Git & GitHub</li>
+            <li>Android Studio</li>
+            <li>IntelliJ, Visual Studio</li>
+            <li>VirtualBox, Linux</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tag-list" style="margin-top:1.3rem;">
+        <span class="tag">Trabajo en equipo</span>
+        <span class="tag">Resolución de problemas</span>
+        <span class="tag">Aprendizaje rápido</span>
+        <span class="tag">Pensamiento analítico</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROYECTOS -->
+  <section id="proyectos">
+    <div class="container">
+      <h2 class="section-title">Proyectos destacados</h2>
+      <p class="section-subtitle">
+        Algunos de los proyectos que mejor representan mi manera de programar y las tecnologías que manejo.
+        Están pensados como proyectos “serios”, con estructura limpia y potencial de crecer.
+      </p>
+
+      <div class="projects-grid">
+        <!-- RPG JAVA -->
+        <article class="project-card">
+          <div class="project-title-row">
+            <h3>RPG Java – Juego por turnos</h3>
+            <span>Java · SQLite</span>
+          </div>
+          <p>
+            Juego RPG por turnos con 22 tipos de monstruos, gestión de “valientes”, inventario y sistema de combate.
+            Usa base de datos SQLite, DAOs y una arquitectura por capas pensada para poder añadir más contenido.
+          </p>
+          <div class="project-links">
+            <a href="https://github.com/MiguelIGP23/RPGsitory" target="_blank" rel="noopener noreferrer">🔗 Ver en GitHub</a>
+          </div>
+          <div class="project-tags tag-list project-tags">
+            <span class="tag">Java</span>
+            <span class="tag">SQLite</span>
+            <span class="tag">DAO</span>
+          </div>
+        </article>
+
+        <!-- CHAT ANDROID -->
+        <article class="project-card">
+          <div class="project-title-row">
+            <h3>Chat privado en Android</h3>
+            <span>Android · Firebase</span>
+          </div>
+          <p>
+            Aplicación de mensajería privada desarrollada en Android Studio.
+            Incluye login con autenticación de usuarios, envío y recepción de mensajes en tiempo real y
+            organización en actividades, modelos y adaptadores.
+          </p>
+          <div class="project-links">
+            <a href="https://github.com/MiguelIGP23/ChatPrivado" target="_blank" rel="noopener noreferrer">
+              🔗 Ver en GitHub
+            </a>
+          </div>
+          <div class="project-tags tag-list project-tags">
+            <span class="tag">Java</span>
+            <span class="tag">Android</span>
+            <span class="tag">Firebase</span>
+            <span class="tag">Tiempo real</span>
+          </div>
+        </article>
+
+        <!-- ESCANDALLOS / FACTURAS -->
+        <article class="project-card">
+          <div class="project-title-row">
+            <h3>Gestor de escandallos y facturas</h3>
+            <span>Java · MySQL</span>
+          </div>
+          <p>
+            Aplicación para restauración que gestiona ingredientes, escandallos y facturas.
+            Usa base de datos relacional, triggers para actualizar stock y una arquitectura DAO
+            para acceder a las tablas de forma organizada.
+          </p>
+          <div class="project-links">
+            <a href="https://github.com/MiguelIGP23/escandallo" target="_blank" rel="noopener noreferrer">
+              🔗 Ver en GitHub
+            </a>
+          </div>
+          <div class="project-tags tag-list project-tags">
+            <span class="tag">Java</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">JDBC</span>
+            <span class="tag">Triggers</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto">
+    <div class="container">
+      <h2 class="section-title">Contacto</h2>
+      <p class="section-subtitle">
+        Si te interesa mi perfil o quieres comentar algún proyecto, puedes contactarme por correo
+        o a través de mis perfiles profesionales.
+      </p>
+
+      <ul class="contact-list">
+        <li>📍 Cantabria, España</li>
+        <li>📧 <a href="mailto:minglesg2401@educantabria.es">minglesg2401@educantabria.es</a></li>
+        <li>🔗 GitHub: <a href="https://github.com/MiguelIGP23" target="_blank" rel="noopener noreferrer">
+          github.com/MiguelIGP23</a></li>
+        <li>🔗 LinkedIn: <a href="https://www.linkedin.com/in/miguel-inglés-635539388" target="_blank" rel="noopener noreferrer">
+          linkedin.com/in/miguel-inglés-635539388</a></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  © <span id="year"></span> Miguel Inglés · Portfolio desarrollado con HTML & CSS
+</footer>
+
+<script>
+  // Año automático en el footer
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
